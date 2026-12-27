@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pymupdf
+chromadb
+rank-bm25
+requests
+python-dotenv
+pytest
+httpx

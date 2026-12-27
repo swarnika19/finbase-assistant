@@ -1,0 +1,153 @@
+[
+ {
+  "question": "What is the minimum FD deposit?",
+  "source": "sample_1.pdf",
+  "must_include": [
+   "1,000"
+  ]
+ },
+ {
+  "question": "What is the senior citizen FD rate for 1 year?",
+  "source": "sample_1.pdf",
+  "must_include": [
+   "8.00"
+  ]
+ },
+ {
+  "question": "What penalty applies if I break my FD early?",
+  "source": "sample_1.pdf",
+  "must_include": [
+   "1.00%"
+  ]
+ },
+ {
+  "question": "Does FinBase offer cryptocurrency trading?",
+  "source": "sample_1.pdf",
+  "must_include": [
+   "not"
+  ]
+ },
+ {
+  "question": "How long does UPI auto-reversal take for a failed payment?",
+  "source": "sample_2.pdf",
+  "must_include": [
+   "T+2"
+  ]
+ },
+ {
+  "question": "What is the UPI limit after resetting my PIN?",
+  "source": "sample_2.pdf",
+  "must_include": [
+   "5,000"
+  ]
+ },
+ {
+  "question": "What compensation is paid for a delayed refund?",
+  "source": "sample_2.pdf",
+  "must_include": [
+   "100"
+  ]
+ },
+ {
+  "question": "What is the Neo credit card cashback?",
+  "source": "sample_3.pdf",
+  "must_include": [
+   "1.0"
+  ]
+ },
+ {
+  "question": "What is the annual fee of the Luxe card and how is it waived?",
+  "source": "sample_3.pdf",
+  "must_include": [
+   "999",
+   "1,20,000"
+  ]
+ },
+ {
+  "question": "What is the monthly finance charge on credit card dues?",
+  "source": "sample_3.pdf",
+  "must_include": [
+   "3.49"
+  ]
+ },
+ {
+  "question": "Is the savings account zero balance?",
+  "source": "sample_4.pdf",
+  "must_include": [
+   "zero"
+  ]
+ },
+ {
+  "question": "What interest do I get on a savings balance of 5,00,000?",
+  "source": "sample_4.pdf",
+  "must_include": [
+   "3.50",
+   "6.00"
+  ]
+ },
+ {
+  "question": "What does a physical debit card cost?",
+  "source": "sample_4.pdf",
+  "must_include": [
+   "199"
+  ]
+ },
+ {
+  "question": "What is the personal loan foreclosure charge before 24 months?",
+  "source": "sample_5.pdf",
+  "must_include": [
+   "3"
+  ]
+ },
+ {
+  "question": "What is the personal loan processing fee?",
+  "source": "sample_5.pdf",
+  "must_include": [
+   "1.5"
+  ]
+ },
+ {
+  "question": "What is the minimum credit score for a personal loan?",
+  "source": "sample_5.pdf",
+  "must_include": [
+   "720"
+  ]
+ },
+ {
+  "question": "Which documents are accepted for KYC?",
+  "source": "sample_6.pdf",
+  "must_include": [
+   "Aadhaar",
+   "Voter"
+  ]
+ },
+ {
+  "question": "What are the Video KYC operating hours?",
+  "source": "sample_6.pdf",
+  "must_include": [
+   "9:00"
+  ]
+ },
+ {
+  "question": "How do I report fraud?",
+  "source": "sample_6.pdf",
+  "must_include": [
+   "1800"
+  ]
+ },
+ {
+  "question": "Does FinBase offer a 30-year home loan?",
+  "source": null,
+  "must_include": []
+ },
+ {
+  "question": "What is the weather in Paris today?",
+  "source": null,
+  "must_include": []
+ },
+ {
+  "question": "Can I open a PPF account?",
+  "source": null,
+  "must_include": []
+ }
+]

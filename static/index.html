@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinBase Support</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14211f;--mute:#5d6e6a;--line:#d8e2df;--acc:#0b6b58}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1514;--card:#17211f;--ink:#e6efec;--mute:#93a7a2;--line:#2a3a36;--acc:#2fae90}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+#root>div{max-width:780px;margin:auto;height:100dvh;display:flex;flex-direction:column;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--acc);padding-bottom:8px}h1{font-size:20px;margin:0}
+main{flex:1;overflow-y:auto;padding:14px 0}.m{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
+.u{background:var(--acc);color:#fff;margin-left:20%}.no{border-left:4px solid #d08a1e}
+details{margin-top:6px;font-size:13px;color:var(--mute)}a{color:var(--acc)}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+button{cursor:pointer}footer{display:flex;gap:8px}input{flex:1;min-width:0}.send{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}small{color:var(--mute)}
+</style></head><body><div id="root">Loading… (needs internet for the React script)</div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const h=React.createElement,{useState,useRef,useEffect}=React;
+const Q=["What is the FD rate for senior citizens?","My UPI payment failed but money was debited. When is it refunded?","What are the Neo credit card fees?","Is the savings account zero balance?","What is the personal loan foreclosure charge before 24 months?","What documents are accepted for KYC?"];
+function App(){
+ const [msgs,set]=useState([]),[q,setQ]=useState(""),[busy,setBusy]=useState(false),cid=useRef(null),end=useRef(null);
+ useEffect(()=>{if(end.current)end.current.scrollIntoView();},[msgs,busy]);
+ async function send(text){
+  text=text.trim(); if(text.length<2||busy)return;
+  set(m=>[...m,{me:true,answer:text}]); setQ(""); setBusy(true);
+  try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text,conversation_id:cid.current})});
+   if(!r.ok)throw 0; const d=await r.json(); cid.current=d.conversation_id; set(m=>[...m,d]);
+  }catch(e){set(m=>[...m,{answer:"Something went wrong. Check that the server is running and try again."}])}
+  setBusy(false);
+ }
+ return h("div",null,
+  h("header",null,h("h1",null,"FinBase Support"),h("button",{onClick:()=>{set([]);cid.current=null}},"New chat")),
+  h("main",null,
+   !msgs.length&&h("div",null,h("p",null,"Ask about FinBase products. Answers come only from the policy documents."),h("div",{className:"chips"},Q.map(x=>h("button",{key:x,onClick:()=>send(x)},x)))),
+   msgs.map((m,i)=>h("div",{key:i,className:"m"+(m.me?" u":"")+(m.grounded===false?" no":"")},m.answer,
+    m.sources&&m.sources.map((s,j)=>h("details",{key:j},h("summary",null,`[${s.ref}] ${s.document} · ${s.section} · p.${s.page}`),s.excerpt," ",h("a",{href:`/data/${s.document}#page=${s.page}`,target:"_blank"},"Open PDF"))),
+    m.mode==="extractive"&&m.grounded&&h("small",{style:{display:"block"}},"Quoted from the policy (no AI model used)"))),
+   busy&&h("div",{className:"m"},"Searching the policies… (the first question can take a minute)"),h("div",{ref:end})),
+  h("footer",null,h("input",{value:q,placeholder:"Ask your question…","aria-label":"Question",maxLength:500,onChange:e=>setQ(e.target.value),onKeyDown:e=>e.key==="Enter"&&send(q)}),h("button",{className:"send",disabled:busy,onClick:()=>send(q)},"Send")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>
